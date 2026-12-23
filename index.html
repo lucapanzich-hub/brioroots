@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
   <title>BRIOROOTS | Tienda Oficial</title>
   <link rel="icon" type="image/png" href="assets/img/logo-brioroots.png" />
   <link rel="stylesheet" href="assets/css/variables.css" />
@@ -36,7 +40,7 @@
       </div>
 
       <div class="header-actions">
-        <button class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito">
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -51,7 +55,7 @@
     <nav class="navbar">
       <div class="container nav-inner">
         <div class="categories-wrapper">
-          <button class="categories-btn" id="categoriesToggle">
+          <button type="button" class="categories-btn" id="categoriesToggle">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -114,7 +118,6 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="container main-layout" id="productos">
-    <!-- Botón desplegable de filtros (solo visible en celular) -->
     <div class="mobile-filters-bar">
       <button
         type="button"
@@ -136,19 +139,19 @@
       <div class="filter-box">
         <div class="filter-header">MARCA</div>
         <div class="filter-options" id="brandFilters">
-          <button class="filter-chip active" data-brand="ALL">Todas</button>
-          <button class="filter-chip" data-brand="ELFBAR">ELFBAR</button>
-          <button class="filter-chip" data-brand="IGNITE">IGNITE</button>
+          <button type="button" class="filter-chip active" data-brand="ALL">Todas</button>
+          <button type="button" class="filter-chip" data-brand="ELFBAR">ELFBAR</button>
+          <button type="button" class="filter-chip" data-brand="IGNITE">IGNITE</button>
         </div>
       </div>
 
       <div class="filter-box">
         <div class="filter-header">TIPO DE SABOR</div>
         <div class="filter-options" id="flavorTypeFilters">
-          <button class="filter-chip active" data-type="ALL">Todos</button>
-          <button class="filter-chip" data-type="Ice">Ice / Mentolado</button>
-          <button class="filter-chip" data-type="Frutal">Frutal</button>
-          <button class="filter-chip" data-type="Dulce">Dulce</button>
+          <button type="button" class="filter-chip active" data-type="ALL">Todos</button>
+          <button type="button" class="filter-chip" data-type="Ice">Ice / Mentolado</button>
+          <button type="button" class="filter-chip" data-type="Frutal">Frutal</button>
+          <button type="button" class="filter-chip" data-type="Dulce">Dulce</button>
         </div>
       </div>
 
@@ -165,8 +168,8 @@
           </div>
         </div>
         <div class="price-actions">
-          <button class="btn-apply" id="applyPriceBtn">APLICAR</button>
-          <button class="btn-reset" id="resetFiltersBtn">Limpiar</button>
+          <button type="button" class="btn-apply" id="applyPriceBtn">APLICAR</button>
+          <button type="button" class="btn-reset" id="resetFiltersBtn">Limpiar</button>
         </div>
       </div>
     </aside>
@@ -200,6 +203,7 @@
       <div class="footer-info">
         <p>WhatsApp: <strong>+54 9 3644 54-3061</strong></p>
         <p class="footer-copy">© 2026 Brioroots. Todos los derechos reservados.</p>
+        <p class="footer-copy">Registramos datos básicos de navegación y pedido para gestionar solicitudes por WhatsApp.</p>
       </div>
     </div>
   </footer>
@@ -211,7 +215,7 @@
       <h3>TU PEDIDO</h3>
       <div class="cart-header-actions">
         <button type="button" class="btn-clear-cart" id="clearCartBtn" hidden>Vaciar</button>
-        <button class="close-cart" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+        <button type="button" class="close-cart" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
       </div>
     </div>
 
@@ -220,13 +224,12 @@
         <p class="empty-cart-msg">Tu carrito está vacío.</p>
       </div>
 
-      <!-- Datos de entrega y pago (se ocultan si el carrito está vacío) -->
       <div class="cart-checkout" id="checkoutSection" hidden>
         <h4 class="checkout-title">DATOS PARA EL PEDIDO</h4>
 
         <div class="checkout-field" id="nameField">
           <label for="customerName">Tu nombre *</label>
-          <input type="text" id="customerName" placeholder="Ej. Lucas" autocomplete="name" />
+          <input type="text" id="customerName" placeholder="Ej. Lucas" maxlength="120" autocomplete="name" />
         </div>
 
         <div class="checkout-field">
@@ -239,7 +242,7 @@
 
         <div class="checkout-field" id="addressField" hidden>
           <label for="customerAddress">Dirección / barrio *</label>
-          <input type="text" id="customerAddress" placeholder="Calle, altura o punto de referencia" />
+          <input type="text" id="customerAddress" placeholder="Calle, altura o punto de referencia" maxlength="240" />
         </div>
 
         <div class="checkout-field">
@@ -255,9 +258,18 @@
     </div>
 
     <div class="cart-footer">
-      <!-- Confirmación luego de abrir WhatsApp -->
       <div class="post-order-box" id="postOrderBox" hidden>
-        <p>¿Ya enviaste el pedido por WhatsApp?</p>
+        <p id="postOrderMessage">¿Ya enviaste el pedido por WhatsApp?</p>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp-fallback"
+          id="whatsappFallbackLink"
+          hidden
+        >
+          ABRIR WHATSAPP
+        </a>
         <div class="post-order-actions">
           <button type="button" class="btn-confirm-clear" id="confirmClearAfterOrderBtn">Vaciar carrito</button>
           <button type="button" class="btn-keep-cart" id="dismissPostOrderBtn">Seguir editando</button>
@@ -268,7 +280,7 @@
         <span>TOTAL ESTIMADO</span>
         <span id="cartTotal">$0,00</span>
       </div>
-      <button class="btn-whatsapp-order" id="sendWhatsappBtn">
+      <button type="button" class="btn-whatsapp-order" id="sendWhatsappBtn">
         SOLICITAR PEDIDO POR WHATSAPP
       </button>
     </div>
@@ -291,8 +303,10 @@
   </a>
 
   <!-- SCRIPTS EN ORDEN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/data/config.js"></script>
   <script src="js/data/productos.js"></script>
+  <script src="js/modules/db.js"></script>
   <script src="js/modules/render.js"></script>
   <script src="js/modules/filtros.js"></script>
   <script src="js/modules/carrito.js"></script>
