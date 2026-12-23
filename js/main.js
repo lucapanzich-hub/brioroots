@@ -26,11 +26,21 @@ function initMegaMenu() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  initDb();
   initMegaMenu();
   initFilters();
+  initProductGridEvents();
   initCartEvents();
   initWhatsappOrder();
   updateCartUI();
   applyFilters();
+
+  registerVisit();
+
+  const loadedFromDb = await loadCatalogFromDb();
+  if (loadedFromDb) {
+    syncCartPricesWithCatalog();
+    applyFilters();
+  }
 });
