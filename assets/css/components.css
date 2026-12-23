@@ -779,3 +779,26 @@
     height: 48px;
   }
 }
+
+.empty-catalog-msg {
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+}
+
+.btn-whatsapp-fallback {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--whatsapp-green);
+  color: #071b0e;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-whatsapp-order:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
