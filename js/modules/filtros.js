@@ -6,6 +6,7 @@ let currentFilters = {
   maxPrice: null,
   sort: "default"
 };
+let searchTrackTimer = null;
 
 function countActiveFilters() {
   let count = 0;
@@ -77,6 +78,7 @@ function initFilters() {
       currentFilters.brand = btn.dataset.brand;
       syncFilterButtons("#brandFilters", "brand", currentFilters.brand);
       applyFilters();
+      trackEvent("filter_change", { filter: "brand", value: currentFilters.brand });
     });
   });
 
@@ -85,12 +87,21 @@ function initFilters() {
       currentFilters.type = btn.dataset.type;
       syncFilterButtons("#flavorTypeFilters", "type", currentFilters.type);
       applyFilters();
+      trackEvent("filter_change", { filter: "type", value: currentFilters.type });
     });
   });
 
   document.getElementById("searchInput").addEventListener("input", (e) => {
     currentFilters.search = e.target.value;
     applyFilters();
+
+    if (searchTrackTimer) clearTimeout(searchTrackTimer);
+    const term = e.target.value.trim();
+    if (term.length >= 2) {
+      searchTrackTimer = setTimeout(() => {
+        trackEvent("search", { query: term.slice(0, 80) });
+      }, 800);
+    }
   });
 
   document.getElementById("applyPriceBtn").addEventListener("click", () => {
@@ -99,6 +110,7 @@ function initFilters() {
     currentFilters.minPrice = minVal !== "" ? Number(minVal) : null;
     currentFilters.maxPrice = maxVal !== "" ? Number(maxVal) : null;
     applyFilters();
+    trackEvent("filter_change", { filter: "price", min: currentFilters.minPrice, max: currentFilters.maxPrice });
   });
 
   document.getElementById("resetFiltersBtn").addEventListener("click", () => {

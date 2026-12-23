@@ -1,10 +1,44 @@
 const CART_STORAGE_KEY = "brioroots_cart";
 const CHECKOUT_STORAGE_KEY = "brioroots_checkout";
 
-let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+function safeParseStorage(key, fallback) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key));
+    return parsed ?? fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+let cart = safeParseStorage(CART_STORAGE_KEY, []);
+if (!Array.isArray(cart)) cart = [];
 
 function saveCart() {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+}
+
+function getFlavorStockInfo(productId, flavorName) {
+  const product = PRODUCTS_DATA.find((p) => p.id === productId);
+  if (!product) return null;
+  const flavors = product.flavors.map(normalizeFlavor);
+  return flavors.find((f) => f.name === flavorName) || null;
+}
+
+function syncCartPricesWithCatalog() {
+  let changed = false;
+  cart = cart.map((item) => {
+    const product = PRODUCTS_DATA.find((p) => p.id === item.id);
+    if (!product) return item;
+    if (item.price !== product.price || item.name !== product.name) {
+      changed = true;
+      return { ...item, price: product.price, name: product.name, brand: product.brand };
+    }
+    return item;
+  });
+  if (changed) {
+    saveCart();
+    updateCartUI();
+  }
 }
 
 function getCheckoutData() {
@@ -22,8 +56,7 @@ function saveCheckoutData() {
 
 function toggleAddressField() {
   const delivery = document.getElementById("deliveryMethod").value;
-  const addressField = document.getElementById("addressField");
-  addressField.hidden = delivery !== "Envío a domicilio";
+  document.getElementById("addressField").hidden = delivery !== "Envío a domicilio";
 }
 
 function clearCheckoutErrors() {
@@ -36,15 +69,17 @@ function clearCheckoutErrors() {
 
 function showCheckoutError(fieldId, message) {
   clearCheckoutErrors();
-  const fieldEl = document.getElementById(fieldId);
-  if (fieldEl) fieldEl.classList.add("has-error");
+  if (fieldId) {
+    const fieldEl = document.getElementById(fieldId);
+    if (fieldEl) fieldEl.classList.add("has-error");
+  }
   const errorEl = document.getElementById("checkoutError");
   errorEl.textContent = message;
   errorEl.hidden = false;
 }
 
 function loadCheckoutData() {
-  const saved = JSON.parse(localStorage.getItem(CHECKOUT_STORAGE_KEY)) || {};
+  const saved = safeParseStorage(CHECKOUT_STORAGE_KEY, {});
   if (saved.name) document.getElementById("customerName").value = saved.name;
   if (saved.delivery) document.getElementById("deliveryMethod").value = saved.delivery;
   if (saved.address) document.getElementById("customerAddress").value = saved.address;
@@ -52,12 +87,27 @@ function loadCheckoutData() {
   toggleAddressField();
 }
 
-function showPostOrderBox() {
+function showPostOrderBox({ pedidoId = null, whatsappUrl = "", showFallback = false } = {}) {
+  const msgEl = document.getElementById("postOrderMessage");
+  const linkEl = document.getElementById("whatsappFallbackLink");
+
+  msgEl.textContent = pedidoId
+    ? `Pedido #${String(pedidoId).padStart(4, "0")} guardado. ¿Ya lo enviaste por WhatsApp?`
+    : "¿Ya enviaste el pedido por WhatsApp?";
+
+  if (whatsappUrl && showFallback) {
+    linkEl.href = whatsappUrl;
+    linkEl.hidden = false;
+  } else {
+    linkEl.hidden = true;
+  }
+
   document.getElementById("postOrderBox").hidden = false;
 }
 
 function hidePostOrderBox() {
   document.getElementById("postOrderBox").hidden = true;
+  document.getElementById("whatsappFallbackLink").hidden = true;
 }
 
 function addToCart(productId) {
@@ -76,6 +126,10 @@ function addToCart(productId) {
 
   const existing = cart.find((item) => item.id === productId && item.flavor === selectedName);
   if (existing) {
+    if (flavorObj.stockQty !== null && existing.qty >= flavorObj.stockQty) {
+      showToast(`Solo quedan ${flavorObj.stockQty} unidades de ${selectedName}.`);
+      return;
+    }
     existing.qty += 1;
   } else {
     cart.push({
@@ -92,21 +146,36 @@ function addToCart(productId) {
   saveCart();
   updateCartUI();
   showToast(`Agregado: ${product.name} (${selectedName})`);
+  trackEvent("add_to_cart", { producto_id: product.id, name: product.name, flavor: selectedName });
 }
 
 function changeQty(index, delta) {
-  cart[index].qty += delta;
-  if (cart[index].qty <= 0) cart.splice(index, 1);
+  const item = cart[index];
+  if (!item) return;
+
+  if (delta > 0) {
+    const flavorInfo = getFlavorStockInfo(item.id, item.flavor);
+    if (flavorInfo && flavorInfo.stockQty !== null && item.qty >= flavorInfo.stockQty) {
+      showToast(`Máximo disponible: ${flavorInfo.stockQty} unidades.`);
+      return;
+    }
+  }
+
+  item.qty += delta;
+  if (item.qty <= 0) cart.splice(index, 1);
   hidePostOrderBox();
   saveCart();
   updateCartUI();
 }
 
 function removeItem(index) {
+  const removed = cart[index];
+  if (!removed) return;
   cart.splice(index, 1);
   hidePostOrderBox();
   saveCart();
   updateCartUI();
+  trackEvent("remove_from_cart", { producto_id: removed.id, flavor: removed.flavor });
 }
 
 function clearCart(showFeedback = true) {
@@ -115,7 +184,10 @@ function clearCart(showFeedback = true) {
   hidePostOrderBox();
   clearCheckoutErrors();
   updateCartUI();
-  if (showFeedback) showToast("Carrito vaciado.");
+  if (showFeedback) {
+    showToast("Carrito vaciado.");
+    trackEvent("clear_cart");
+  }
 }
 
 function updateCartUI() {
@@ -144,16 +216,16 @@ function updateCartUI() {
       <div class="cart-item">
         <div class="cart-item-top">
           <div>
-            <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-flavor">Sabor: ${item.flavor}</div>
+            <div class="cart-item-name">${escapeHtml(item.name)}</div>
+            <div class="cart-item-flavor">Sabor: ${escapeHtml(item.flavor)}</div>
           </div>
-          <button class="remove-item-btn" onclick="removeItem(${index})">&times;</button>
+          <button type="button" class="remove-item-btn" data-action="remove" data-index="${index}" aria-label="Quitar producto">&times;</button>
         </div>
         <div class="cart-item-bottom">
           <div class="qty-controls">
-            <button onclick="changeQty(${index}, -1)">-</button>
+            <button type="button" data-action="dec" data-index="${index}" aria-label="Restar cantidad">-</button>
             <span>${item.qty}</span>
-            <button onclick="changeQty(${index}, 1)">+</button>
+            <button type="button" data-action="inc" data-index="${index}" aria-label="Sumar cantidad">+</button>
           </div>
           <strong>${formatPrice(item.price * item.qty)}</strong>
         </div>
@@ -179,6 +251,16 @@ function initCartEvents() {
 
   document.getElementById("closeCartBtn").addEventListener("click", closeCart);
   overlay.addEventListener("click", closeCart);
+
+  document.getElementById("cartItemsContainer").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const index = Number(btn.dataset.index);
+    const action = btn.dataset.action;
+    if (action === "remove") removeItem(index);
+    if (action === "dec") changeQty(index, -1);
+    if (action === "inc") changeQty(index, 1);
+  });
 
   document.getElementById("clearCartBtn").addEventListener("click", () => clearCart(true));
   document.getElementById("confirmClearAfterOrderBtn").addEventListener("click", () => clearCart(true));
