@@ -801,4 +801,64 @@
 .btn-whatsapp-order:disabled {
   opacity: 0.65;
   cursor: wait;
+}/* AMBIENTACIÓN NAVIDEÑA */
+.xmas-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(61, 18, 97, 0.45);
+  border: 1px solid var(--violet-border);
+  color: var(--violet-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.xmas-tree-icon {
+  color: #4ade80;
+}
+
+.hero-xmas-tree {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(196, 155, 232, 0.35));
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.xmas-light {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasTwinkle 2.2s ease-in-out infinite;
+}
+
+.xmas-light.l2 { animation-delay: 0.7s; }
+.xmas-light.l3 { animation-delay: 1.4s; }
+
+.brand-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-hero::before {
+  content: "❄   ✦   ❄   ✦   ❄";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 42px;
+  color: rgba(244, 244, 248, 0.14);
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .hero-xmas-tree {
+    display: none;
+  }
 }
