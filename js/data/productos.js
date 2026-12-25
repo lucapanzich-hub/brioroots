@@ -1,18 +1,18 @@
 const PRODUCTS_DATA = [
   {
     id: 1,
-    brand: "ELFBAR",
-    name: "Elfbar BC10000",
-    puffs: "10.000 Puffs",
+    brand: "EBCREATE",
+    name: "BC PRO",
+    puffs: "40.000 Puffs",
     type: "Frutal",
-    price: 26000,
-    image: "", // Ej: "assets/img/productos/elfbar-bc10000.png"
+    price: 22500,
+    image: "assets/img/ebcreate-bc-pro.png",
     description: "Pantalla LED indicadora de batería y líquido. Calada suave.",
     flavors: [
-      { name: "Watermelon Ice", stock: false }, // Ejemplo agotado
-      { name: "Strawberry Kiwi", stock: true },
-      { name: "Blue Razz Ice", stock: true },
-      { name: "Grape Ice", stock: true }
+      { name: "Black Menta", stock: true },
+      { name: "Strawberry Raspberry", stock: true },
+      { name: "Strawberry Blend", stock: true },
+      { name: "Grape Ice", stock: false }
     ]
   },
   {
@@ -21,46 +21,46 @@ const PRODUCTS_DATA = [
     name: "Ignite V80",
     puffs: "8.000 Puffs",
     type: "Ice",
-    price: 25000,
-    image: "",
+    price: 18500,
+    image: "assets/img/ignite-v80.png",
     description: "Diseño metálico compacto con sabor intenso hasta la última calada.",
     flavors: [
-      { name: "Menthol", stock: true },
-      { name: "Icy Mint", stock: true },
-      { name: "Watermelon Ice", stock: true },
-      { name: "Green Apple", stock: true }
+      { name: "Menthol", stock: false },
+      { name: "Icy Mint", stock: false },
+      { name: "Watermelon Ice", stock: false },
+      { name: "Green Apple", stock: false }
     ]
   },
   {
     id: 3,
     brand: "ELFBAR",
-    name: "Elfbar Ice King 30K",
-    puffs: "30.000 Puffs",
+    name: "Elfbar Ice King 40K",
+    puffs: "40.000 Puffs",
     type: "Ice",
-    price: 34000,
-    image: "",
+    price: 29100,
+    image: "assets/img/elfbar-ice-king-40k.png",
     description: "Control de nivel de frío regulable y batería recargable USB-C.",
     flavors: [
-      { name: "Miami Mint", stock: true },
-      { name: "Blue Razz Ice", stock: true },
+      { name: "Miami Mint", stock: false },
+      { name: "Baja Splash", stock: true },
       { name: "Sour Apple Ice", stock: true },
-      { name: "Cherry Strazz", stock: true }
+      { name: "Green Apple Ice", stock: true }
     ]
   },
   {
     id: 4,
     brand: "IGNITE",
-    name: "Ignite V150",
-    puffs: "15.000 Puffs",
+    name: "Ignite V400",
+    puffs: "40.000 Puffs",
     type: "Frutal",
-    price: 31000,
-    image: "",
+    price: 29450,
+    image: "assets/img/ignite-v400.png",
     description: "Pantalla inteligente y flujo de aire ajustable de alto rendimiento.",
     flavors: [
-      { name: "Strawberry Banana", stock: true },
-      { name: "Dragon Fruit Lemonade", stock: true },
-      { name: "Berry Blast", stock: true },
-      { name: "Peach Ice", stock: true }
+      { name: "Strawberry Kiwi", stock: true },
+      { name: "Strawberry Watermelon", stock: true },
+      { name: "Watermelon", stock: true },
+      { name: "Peach Ice", stock: false }
     ]
   },
   {
@@ -69,31 +69,30 @@ const PRODUCTS_DATA = [
     name: "Elfbar TE6000",
     puffs: "6.000 Puffs",
     type: "Dulce",
-    price: 22000,
-    image: "",
+    price: 19000,
+    image: "assets/img/elfbar-te6000.png",
     description: "Ultra silencioso, liviano y recargable.",
     flavors: [
-      { name: "Strawberry Ice Cream", stock: true },
-      { name: "Vanilla Ice Cream", stock: true },
+      { name: "Strawberry Ice Cream", stock: false },
+      { name: "Vanilla Ice Cream", stock: false },
       { name: "Cotton Candy", stock: false },
-      { name: "Juicy Peach", stock: true }
+      { name: "Juicy Peach", stock: false }
     ]
   },
   {
     id: 6,
     brand: "IGNITE",
-    name: "Ignite V50",
-    puffs: "5.000 Puffs",
+    name: "Ignite V40",
+    puffs: "4.000 Puffs",
     type: "Dulce",
-    price: 21000,
-    image: "",
+    price: 13500,
+    image: "assets/img/ignite-v40.png",
     description: "Clásico ergonómico de Ignite, práctico y de gran duración.",
-    // Si todos están en false, la tarjeta se marca "SIN STOCK" y se bloquea el botón
     flavors: [
-      { name: "Banana Ice", stock: true },
-      { name: "Strawberry Cheesecake", stock: true },
-      { name: "Watermelon Bubblegum", stock: true },
-      { name: "Aloe Grape", stock: true }
+      { name: "Banana Ice", stock: false },
+      { name: "Strawberry Cheesecake", stock: false },
+      { name: "Watermelon Bubblegum", stock: false },
+      { name: "Aloe Grape", stock: false }
     ]
   }
 ];
