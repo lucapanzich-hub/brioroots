@@ -29,7 +29,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="¿Qué estás buscando? (ej. Elfbar, Ignite, Watermelon...)"
+          placeholder="¿Qué estás buscando? (ej. Elfbar, Ignite, EBCreate...)"
         />
         <button type="button" id="searchBtn" aria-label="Buscar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -69,6 +69,7 @@
               <h4>DESCARTABLES</h4>
               <ul>
                 <li><a href="#productos" data-brand="ALL">Ver todos los descartables</a></li>
+                <li><a href="#productos" data-brand="EBCREATE">Línea EBCREATE</a></li>
                 <li><a href="#productos" data-brand="ELFBAR">Línea ELFBAR</a></li>
                 <li><a href="#productos" data-brand="IGNITE">Línea IGNITE</a></li>
               </ul>
@@ -101,15 +102,39 @@
     </nav>
   </header>
 
-  <!-- PORTADA COMPACTA CON LOGO -->
+  <!-- PORTADA COMPACTA CON LOGO Y ÁRBOL DE NAVIDAD -->
   <section class="container hero-wrapper">
     <div class="brand-hero">
       <div class="hero-content">
         <span class="hero-eyebrow">CATÁLOGO OFICIAL</span>
+        <div class="xmas-banner">
+          <svg class="xmas-tree-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L14 6L12 5L10 6L12 2Z" fill="currentColor"></path>
+            <path d="M12 6L7 12H10L6 17H18L14 12H17L12 6Z"></path>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <line x1="9" y1="21" x2="15" y2="21"></line>
+          </svg>
+          <span>EDICIÓN NAVIDAD • FELICES FIESTAS</span>
+        </div>
         <h1>BRIOROOTS</h1>
-        <p>Descartables seleccionados ELFBAR e IGNITE. Elegí tu sabor, armá tu carrito y enviá tu solicitud directo por WhatsApp.</p>
+        <p>Descartables seleccionados EBCREATE, ELFBAR e IGNITE. Elegí tu sabor, armá tu carrito y enviá tu solicitud directo por WhatsApp.</p>
         <a href="#productos" class="hero-cta">VER PRODUCTOS</a>
       </div>
+
+      <div class="hero-xmas-tree" aria-hidden="true">
+        <svg viewBox="0 0 120 140" width="95" height="110" fill="none">
+          <polygon points="60,12 63,20 71,20 65,25 67,33 60,28 53,33 55,25 49,20 57,20" fill="#c49be8"/>
+          <path d="M60 28 L35 62 H50 L28 92 H46 L22 120 H98 L74 92 H92 L70 62 H85 Z" fill="#180a26" stroke="#c49be8" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="52" y="120" width="16" height="14" rx="2" fill="#3d1261" stroke="#c49be8" stroke-width="1.5"/>
+          <circle cx="52" cy="54" r="3" fill="#f59e0b" class="xmas-light l1"/>
+          <circle cx="69" cy="70" r="3" fill="#ef4444" class="xmas-light l2"/>
+          <circle cx="44" cy="84" r="3" fill="#22c55e" class="xmas-light l3"/>
+          <circle cx="76" cy="104" r="3" fill="#f59e0b" class="xmas-light l2"/>
+          <circle cx="38" cy="110" r="3" fill="#c49be8" class="xmas-light l1"/>
+          <circle cx="60" cy="96" r="3" fill="#ef4444" class="xmas-light l3"/>
+        </svg>
+      </div>
+
       <div class="hero-logo-stage">
         <img src="assets/img/logo-brioroots.png" alt="Chico en patineta Brío roots" class="brand-logo-img" />
       </div>
@@ -140,6 +165,7 @@
         <div class="filter-header">MARCA</div>
         <div class="filter-options" id="brandFilters">
           <button type="button" class="filter-chip active" data-brand="ALL">Todas</button>
+          <button type="button" class="filter-chip" data-brand="EBCREATE">EBCREATE</button>
           <button type="button" class="filter-chip" data-brand="ELFBAR">ELFBAR</button>
           <button type="button" class="filter-chip" data-brand="IGNITE">IGNITE</button>
         </div>
