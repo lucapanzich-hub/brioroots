@@ -1,6 +1,6 @@
 const STORE_CONFIG = {
   brandName: "brioroots",
-  whatsappNumber: "5493644543061",
+  whatsappNumber: "5491153465116",
   supabaseUrl: "https://jrsmnhqicosiceubysqy.supabase.co",
   supabaseAnonKey: "sb_publishable_rMqjCpsmlNZuwk3fxdcFxw_b6-D9DWl"
 };
