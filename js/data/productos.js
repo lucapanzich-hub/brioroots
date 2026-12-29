@@ -9,9 +9,9 @@ const PRODUCTS_DATA = [
     image: "assets/img/ebcreate-bc-pro.png",
     description: "Pantalla LED indicadora de batería y líquido. Calada suave.",
     flavors: [
-      { name: "Black Menta", stock: true },
+      { name: "Black Menta", stock: false },
       { name: "Strawberry Raspberry", stock: true },
-      { name: "Strawberry Blend", stock: true },
+      { name: "Strawberry Blend", stock: false },
       { name: "Grape Ice", stock: false }
     ]
   },
